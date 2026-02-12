@@ -1,0 +1,7 @@
+node_modules/
+dist/
+.env
+sandbox/
+logs/
+*.log
+data/
