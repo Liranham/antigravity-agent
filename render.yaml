@@ -1,0 +1,16 @@
+services:
+  - type: worker
+    name: antigravity-bot
+    runtime: node
+    repo: https://github.com/Liranham/antigravity-agent
+    branch: main
+    buildCommand: npm install
+    startCommand: npx tsx src/index.ts
+    plan: starter
+    envVars:
+      - key: ANTHROPIC_API_KEY
+        sync: false
+      - key: TELEGRAM_BOT_TOKEN
+        sync: false
+      - key: NODE_ENV
+        value: production
