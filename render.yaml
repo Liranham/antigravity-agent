@@ -1,12 +1,12 @@
 services:
-  - type: worker
+  - type: web
     name: antigravity-bot
     runtime: node
     repo: https://github.com/Liranham/antigravity-agent
     branch: main
+    plan: free
     buildCommand: npm install
     startCommand: npx tsx src/index.ts
-    plan: starter
     envVars:
       - key: ANTHROPIC_API_KEY
         sync: false

@@ -1,4 +1,5 @@
 import { Bot } from "grammy";
+import { createServer } from "node:http";
 import { Orchestrator } from "./orchestrator/orchestrator.js";
 import { config } from "../config/default.js";
 import { logger } from "./utils/logger.js";
@@ -80,6 +81,15 @@ async function main() {
   };
   process.on("SIGTERM", shutdown);
   process.on("SIGINT", shutdown);
+
+  // Minimal HTTP server for Render free-tier health checks
+  const port = parseInt(process.env.PORT || "10000", 10);
+  createServer((_req, res) => {
+    res.writeHead(200, { "Content-Type": "text/plain" });
+    res.end("OK");
+  }).listen(port, () => {
+    logger.info({ port }, "Health-check server listening");
+  });
 
   logger.info("Bot starting in long-polling mode...");
   bot.start({
